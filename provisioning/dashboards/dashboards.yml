@@ -1,0 +1,20 @@
+# =============================================================================
+# Grafana — Provisioned dashboards
+# =============================================================================
+# Provider `sca-local` loads the versioned dashboards from
+# /var/lib/grafana/dashboards (bind-mounted from ./dashboards, read-only).
+# allowUiUpdates: false keeps the files canonical — UI edits are not persisted.
+
+apiVersion: 1
+
+providers:
+  - name: sca-local
+    orgId: 1
+    folder: ""
+    type: file
+    disableDeletion: true
+    updateIntervalSeconds: 30
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false
