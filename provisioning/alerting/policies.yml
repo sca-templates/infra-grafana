@@ -1,0 +1,18 @@
+# =============================================================================
+# Grafana — Provisioned notification policies
+# =============================================================================
+# Root policy only: every alert routes to the `sca-local` contact point.
+# The whole policy tree is a single resource — do not add policies outside
+# this file (provisioning would overwrite them).
+
+apiVersion: 1
+
+policies:
+  - orgId: 1
+    receiver: sca-local
+    group_by:
+      - grafana_folder
+      - alertname
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 4h

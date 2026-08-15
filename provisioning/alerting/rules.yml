@@ -1,0 +1,283 @@
+# =============================================================================
+# Grafana — Provisioned alert rules
+# =============================================================================
+# Folder `sca-local` (created by provisioning if missing).
+#
+# - Group `infra`: ACTIVE. Monitors the running stack (Prometheus scrape
+#   health) — data is live, so these rules fire for real.
+# - Group `microservices`: all rules `isPaused: true` because the services do
+#   not exist yet (Prometheus jobs stay commented in aws/prometheus). When a
+#   service goes live: uncomment the corresponding Prometheus scrape job,
+#   then flip `isPaused: false` for its rules here.
+
+apiVersion: 1
+
+groups:
+  # ── infra (active) ────────────────────────────────────────────────────────
+  - orgId: 1
+    name: infra
+    folder: sca-local
+    interval: 1m
+    rules:
+      - uid: infra-targets-down
+        title: Scraped targets down
+        condition: B
+        for: 2m
+        noDataState: NoData
+        execErrState: Error
+        labels:
+          severity: warning
+        annotations:
+          summary: "One or more Prometheus scrape targets are down (up == 0) for 2 minutes"
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            model:
+              refId: A
+              datasource:
+                type: prometheus
+                uid: prometheus
+              expr: up == 0
+              instant: true
+              range: false
+              format: table
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              datasource:
+                type: __expr__
+                uid: __expr__
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 0
+                  operator:
+                    type: and
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+
+  # ── microservices (isPaused until the services exist) ─────────────────────
+  - orgId: 1
+    name: microservices
+    folder: sca-local
+    interval: 1m
+    rules:
+      # ms-auth (KB ms-auth.md §14) — enable with the auth scrape job + isPaused: false
+      - uid: ms-auth-login-failures
+        title: "Auth: login failure rate high"
+        condition: B
+        for: 5m
+        noDataState: NoData
+        execErrState: Error
+        isPaused: true
+        labels:
+          severity: warning
+          service: ms-auth
+        annotations:
+          summary: "Auth login failure rate exceeds 0.5 req/s for 5 minutes"
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            model:
+              refId: A
+              datasource:
+                type: prometheus
+                uid: prometheus
+              expr: "sum(rate(auth_login_failure_total[5m]))"
+              instant: true
+              range: false
+              format: table
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              datasource:
+                type: __expr__
+                uid: __expr__
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 0.5
+                  operator:
+                    type: and
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+
+      # ms-notifications (KB ms-notifications.md §16.1) — failover ratio > 20%
+      - uid: ms-notifications-failover-rate
+        title: "Notifications: provider failover rate high"
+        condition: B
+        for: 5m
+        noDataState: NoData
+        execErrState: Error
+        isPaused: true
+        labels:
+          severity: warning
+          service: ms-notifications
+        annotations:
+          summary: "Notifications provider failover rate exceeds 20% for 5 minutes"
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            model:
+              refId: A
+              datasource:
+                type: prometheus
+                uid: prometheus
+              expr: "sum(rate(notifications_failover_total[5m])) / clamp_min(sum(rate(notifications_sent_total[5m])) + sum(rate(notifications_failover_total[5m])), 1)"
+              instant: true
+              range: false
+              format: table
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              datasource:
+                type: __expr__
+                uid: __expr__
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 0.2
+                  operator:
+                    type: and
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+
+      # ms-logging (KB ms-logging.md §12) — sustained consumer lag
+      - uid: ms-logging-audit-lag
+        title: "Logging: audit consumer lag high"
+        condition: B
+        for: 10m
+        noDataState: NoData
+        execErrState: Error
+        isPaused: true
+        labels:
+          severity: warning
+          service: ms-logging
+        annotations:
+          summary: "Logging audit consumer lag exceeds 1000 events for 10 minutes"
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            model:
+              refId: A
+              datasource:
+                type: prometheus
+                uid: prometheus
+              expr: "max(logging_audit_consumer_lag)"
+              instant: true
+              range: false
+              format: table
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              datasource:
+                type: __expr__
+                uid: __expr__
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 1000
+                  operator:
+                    type: and
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+
+      # ms-ai (KB ms-ai.md §2/§10) — per-agent LLM failover ratio > 20%
+      - uid: ms-ai-failover-rate
+        title: "AI: agent failover rate high"
+        condition: B
+        for: 5m
+        noDataState: NoData
+        execErrState: Error
+        isPaused: true
+        labels:
+          severity: warning
+          service: ms-ai
+        annotations:
+          summary: "An AI agent's LLM failover rate exceeds 20% for 5 minutes"
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            model:
+              refId: A
+              datasource:
+                type: prometheus
+                uid: prometheus
+              expr: "sum by (agent) (rate(ai_failover_total[5m])) / clamp_min(sum by (agent) (rate(ai_requests_total[5m])), 1)"
+              instant: true
+              range: false
+              format: table
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              datasource:
+                type: __expr__
+                uid: __expr__
+              type: threshold
+              expression: A
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 0.2
+                  operator:
+                    type: and
+              intervalMs: 1000
+              maxDataPoints: 43200
+            relativeTimeRange:
+              from: 600
+              to: 0

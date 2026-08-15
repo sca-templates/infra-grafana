@@ -50,8 +50,7 @@
   "yaml.format.enable": true,
   "yaml.validate": true,
   "yaml.schemas": {
-    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema.json": "compose.yml",
-    "https://raw.githubusercontent.com/grafana/grafana/main/devenv/schema_json/provisioning.json": "provisioning/**/*.yml"
+    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema.json": "compose.yml"
   },
 
   // =========================

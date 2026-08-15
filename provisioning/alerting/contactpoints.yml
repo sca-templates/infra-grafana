@@ -1,0 +1,19 @@
+# =============================================================================
+# Grafana — Provisioned contact points
+# =============================================================================
+# Contact point `sca-local`: loopback webhook with no external integration.
+# Alerts stay on the host (port 9 = discard); the root notification policy
+# routes everything here (see policies.yml).
+
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: sca-local
+    receivers:
+      - uid: sca-local-webhook
+        type: webhook
+        disableResolveMessage: false
+        settings:
+          url: http://127.0.0.1:9/sca-local
+          httpMethod: POST
