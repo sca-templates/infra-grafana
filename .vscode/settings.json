@@ -1,0 +1,192 @@
+{
+  // =========================
+  // FONT
+  // =========================
+  "editor.fontFamily": "Fira Code",
+  "editor.fontLigatures": true,
+  "editor.fontSize": 14,
+
+  // =========================
+  // EDITOR
+  // =========================
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.wordWrap": "off",
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "boundary",
+  "breadcrumbs.enabled": true,
+  "problems.showCurrentInStatus": true,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+  "files.autoSave": "onFocusChange",
+  "workbench.iconTheme": "material-icon-theme",
+
+  // =========================
+  // MARKDOWN
+  // =========================
+  "[markdown]": {
+    "editor.defaultFormatter": "yzhang.markdown-all-in-one",
+    "editor.formatOnSave": true,
+    "editor.formatOnPaste": true,
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.markdownlint": "explicit"
+    }
+  },
+  "markdown.extension.tableFormatter.enabled": true,
+  "markdown.extension.orderedList.marker": "one",
+  "markdown.extension.preview.autoShowPreviewToSide": false,
+
+  // =========================
+  // YAML
+  // =========================
+  "[yaml]": {
+    "editor.defaultFormatter": "redhat.vscode-yaml",
+    "editor.tabSize": 2,
+    "editor.formatOnSave": true
+  },
+  "yaml.format.enable": true,
+  "yaml.validate": true,
+  "yaml.schemas": {
+    "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema.json": "compose.yml",
+    "https://raw.githubusercontent.com/grafana/grafana/main/devenv/schema_json/provisioning.json": "provisioning/**/*.yml"
+  },
+
+  // =========================
+  // JSON / JSONC / SHELL
+  // =========================
+  "[json]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[jsonc]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[shellscript]": {
+    "editor.tabSize": 2
+  },
+
+  // =========================
+  // GRAFANA DASHBOARDS (PromQL)
+  // =========================
+  "files.associations": {
+    "*.prom": "promql",
+    "*.promql": "promql",
+    "dashboards/*.json": "json"
+  },
+
+  // =========================
+  // SPELL CHECKER
+  // =========================
+  "cSpell.language": "en",
+  "cSpell.enabled": true,
+  "cSpell.words": [
+    "sca",
+    "NestJS",
+    "nestjs",
+    "gRPC",
+    "Kafka",
+    "MinIO",
+    "MailHog",
+    "Consul",
+    "Vault",
+    "Postgres",
+    "Grafana",
+    "Prometheus",
+    "Tempo",
+    "OTel",
+    "PromQL",
+    "Debezium",
+    "debezium",
+    "BullMQ",
+    "guardrails",
+    "idempotencia",
+    "soporte",
+    "ventas",
+    "onboarding",
+    "news_tracker",
+    "recepcionista",
+    "isDefault",
+    "datasource",
+    "datasources",
+    "provisioning",
+    "contactpoints",
+    "grafana_data",
+    "updateIntervalSeconds",
+    "allowUiUpdates",
+    "GF_SECURITY_ADMIN_USER",
+    "GF_SECURITY_ADMIN_PASSWORD",
+    "GF_SERVER_HTTP_ADDR",
+    "GF_SERVER_HTTP_PORT",
+    "GF_SERVER_ROOT_URL",
+    "GF_USERS_ALLOW_SIGN_UP",
+    "GRAFANA_PORT",
+    "histogram_quantile",
+    "label_values",
+    "prometheus_tsdb_head_samples_appended_total",
+    "pg_stat_database_xact_commit",
+    "pg_stat_activity_count",
+    "redis_commands_processed_total",
+    "redis_connected_clients",
+    "redis_memory_used_bytes",
+    "redis_memory_max_bytes",
+    "http_request_duration_seconds",
+    "auth_login_success_total",
+    "auth_login_failure_total",
+    "auth_safe_mode_activated_total",
+    "auth_rate_limit_hits_total",
+    "auth_scope_resolver_failure_total",
+    "notifications_ingestion_total",
+    "notifications_sent_total",
+    "notifications_dead_letter_total",
+    "notifications_delivery_duration_seconds",
+    "notifications_rate_limit_hits_total",
+    "notifications_queue_depth",
+    "notifications_failover_total",
+    "logging_audit_consumer_lag",
+    "logging_technical_consumer_lag",
+    "logging_hash_chain_last_verified",
+    "logging_hash_chain_breaks_total",
+    "logging_events_redacted_total",
+    "logging_events_encrypted_total",
+    "logging_audit_dlq_total",
+    "logging_technical_dlq_total",
+    "shellcheck",
+    "schemastore"
+  ],
+
+  // =========================
+  // EXPLORER / SEARCH
+  // =========================
+  "files.exclude": {
+    ".codegraph": true
+  },
+  "search.exclude": {
+    ".secrets": true,
+    "data": true,
+    "grafana_data": true
+  },
+  "files.watcherExclude": {
+    ".secrets": true,
+    ".git": true
+  },
+  "material-icon-theme.folders.associations": {
+    "scripts": "tools",
+    "dashboards": "dashboard",
+    "provisioning": "config",
+    "handbook": "docs",
+    "opencode": "opencode",
+    "claude": "claude",
+    "skills": "skills"
+  },
+
+  // =========================
+  // GIT / EXPLORER
+  // =========================
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false
+}
