@@ -50,7 +50,7 @@ make vault-secrets write the Grafana admin password into Vault
 
 - Healthcheck: `wget -q -O /dev/null http://127.0.0.1:${GRAFANA_PORT:-3000}/api/health`.
 - `/api/health` → `"database": "ok"`; `/api/datasources` lists the Prometheus datasource; `/api/search` lists the 5 dashboards under provider `sca-local`.
-- Known gaps (informative, no panel errors): Consul exports no telemetry (`consul_*` absent, only `up`); Kafka Connect exposes no JMX (`debezium_*` absent). Microservice dashboards are populated-empty until the services run.
+- Known gaps (informative, no panel errors): Consul exports no telemetry (`consul_*` absent, only `up`). Microservice dashboards are populated-empty until the services run.
 
 ## Validation
 

@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # vault-secrets.sh — Registers the grafana service in Vault (AppRole, idempotent)
 #   and stores GF_SECURITY_ADMIN_PASSWORD in secret/grafana/dev.
-#   The password is generated (hex, charset-safe) only the first time; it is
-#   kept unchanged on subsequent runs so existing UI sessions stay valid.
+#   The AppRole gets a read-only policy on secret/data/grafana/*. The password
+#   is generated (hex, charset-safe) only the first time; it is kept unchanged
+#   on subsequent runs so existing UI sessions stay valid.
 # Usage: make vault-secrets   (FORCE=1 to regenerate the password)
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 VAULT_DIR="${VAULT_DIR:-$PROJECT_DIR/../vault}"
 SECRETS_DIR="$VAULT_DIR/data/secrets"
+SECRET_LOCAL_DIR="$PROJECT_DIR/.secrets"
 
 VAULT_ADDR="$(grep -m1 '^VAULT_ADDR=' "$VAULT_DIR/.env" 2>/dev/null | cut -d= -f2- | tr -d '\n\r')"
 VAULT_ADDR="${VAULT_ADDR:-https://127.0.0.1:8201}"
@@ -28,10 +30,11 @@ if ! curl -sk -m 5 -o /dev/null "$VAULT_ADDR/v1/sys/health"; then
 fi
 
 echo "=== AppRole 'grafana' ==="
-if echo "$(curl -sk -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/approle/role/grafana")" | grep -q 'does not exist'; then
+ROLE_CODE="$(curl -sk -o /dev/null -w '%{http_code}' -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/approle/role/grafana")"
+if [ "$ROLE_CODE" = "404" ]; then
   echo "Registering grafana service in Vault..."
   if [ -x "$VAULT_DIR/scripts/add-service.sh" ]; then
-    bash "$VAULT_DIR/scripts/add-service.sh" grafana kv-reader
+    bash "$VAULT_DIR/scripts/add-service.sh" grafana "" --read-policy "secret/data/grafana/*"
   else
     echo "ERROR: $VAULT_DIR/scripts/add-service.sh not found"
     exit 1
@@ -39,6 +42,12 @@ if echo "$(curl -sk -H "X-Vault-Token: $VAULT_TOKEN" "$VAULT_ADDR/v1/auth/approl
 else
   echo "AppRole grafana already exists. (FORCE=1 to recreate it)"
 fi
+
+mkdir -p "$SECRET_LOCAL_DIR"
+cp "$SECRETS_DIR/approle-grafana-roleid.txt" "$SECRET_LOCAL_DIR/approle-grafana-roleid.txt"
+cp "$SECRETS_DIR/approle-grafana-secretid.txt" "$SECRET_LOCAL_DIR/approle-grafana-secretid.txt"
+chmod 0600 "$SECRET_LOCAL_DIR/approle-grafana-roleid.txt" "$SECRET_LOCAL_DIR/approle-grafana-secretid.txt"
+echo "AppRole credentials saved to $SECRET_LOCAL_DIR/ (gitignored)"
 
 echo ""
 SECRET_PATH="secret/grafana/$VAULT_ENV"
