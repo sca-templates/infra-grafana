@@ -1,6 +1,6 @@
 # Grafana — Documentation Index
 
-> Grafana is the central visualization and alerting service of the local `aws/` stack: dashboards, alert rules and data sources provisioned from versioned files, backed by the central Prometheus TSDB. UI and API on `http://127.0.0.1:3000` (loopback only). Operational content and troubleshooting live in the [README](../README.md); this folder explains how Grafana works.
+> Grafana is the central visualization and alerting service of the self-hosted stack: dashboards, alert rules and data sources provisioned from versioned files, backed by the central Prometheus TSDB. UI and API on `http://127.0.0.1:3000` (loopback only). Operational content and troubleshooting live in the [README](../README.md); this folder explains how Grafana works.
 
 ## Mission
 
@@ -16,6 +16,7 @@ Grafana turns the metrics that Prometheus scrapes from the stack (Vault, Postgre
 | [data-sources.md](data-sources.md) | The Prometheus datasource and the metric namespaces behind every dashboard |
 | [dashboards.md](dashboards.md) | The 5 dashboards, their panels, the populated-empty semantics and how to add one |
 | [alerting.md](alerting.md) | The notification pipeline end to end and what notifications could execute |
+| [observability-roadmap.md](observability-roadmap.md) | Ultra-detailed implementation plan for dashboards, alerting, provisioning |
 
 ## Reading paths
 
@@ -27,4 +28,4 @@ Grafana turns the metrics that Prometheus scrapes from the stack (Vault, Postgre
 ## Related
 
 - Component README: [../README.md](../README.md)
-- Vault note (canonical): [04-infrastructure/grafana.md (sca-docs)](https://github.com/sca-node-template/sca-docs/blob/main/04-infrastructure/grafana.md)
+- Vault note (canonical): [04-infrastructure/grafana.md (sca-docs)](https://github.com/sca-templates/sca-docs/blob/main/04-infrastructure/grafana.md)

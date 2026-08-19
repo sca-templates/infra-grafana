@@ -1,10 +1,10 @@
 # Grafana — Architecture
 
-> Central visualization and alerting for the local `aws/` stack, backed by the Prometheus TSDB. UI on `127.0.0.1:3000` (loopback only).
+> Central visualization and alerting for the self-hosted stack, backed by the Prometheus TSDB. UI on `127.0.0.1:3000` (loopback only).
 
 ## Overview
 
-The Grafana stack is a Docker Compose deployment inside `aws/grafana/`, started locally with `make up` / `make all` and wired into the root `aws/` orchestrator (`make grafana-up`, after `prometheus-up`). Everything — data sources, dashboards and alert rules — is provisioned from versioned files, never created by hand in the UI. The full model of those files is documented in [provisioning.md](provisioning.md).
+The Grafana stack is a Docker Compose deployment started locally with `make up` / `make all`. Everything — data sources, dashboards and alert rules — is provisioned from versioned files, never created by hand in the UI. The full model of those files is documented in [provisioning.md](provisioning.md).
 
 ## Components
 
@@ -69,7 +69,7 @@ Consul registers `grafana:3000` with a TCP check on `127.0.0.1:3000` (`consul/sc
 - [dashboards.md](dashboards.md) — the provisioned dashboards.
 - [alerting.md](alerting.md) — the notification pipeline.
 - [README.md](../README.md) — commands, stack lifecycle and troubleshooting.
-- Vault note: [04-infrastructure/grafana.md (sca-docs)](https://github.com/sca-node-template/sca-docs/blob/main/04-infrastructure/grafana.md).
+- Vault note: [04-infrastructure/grafana.md (sca-docs)](https://github.com/sca-templates/sca-docs/blob/main/04-infrastructure/grafana.md).
 
 ## Status
 

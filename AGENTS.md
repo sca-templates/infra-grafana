@@ -2,7 +2,7 @@
 
 # Grafana Service Guide
 
-Central visualization and alerting for the local `aws/` stack — dashboards, alert rules and data sources provisioned from versioned files, backed by the Prometheus TSDB.
+Central visualization and alerting — dashboards, alert rules and data sources provisioned from versioned files, backed by the Prometheus TSDB.
 
 - Documentation (entry point): `docs/INDEX.md` — mission, concepts, architecture, provisioning, dashboards, alerting.
 - Operator handbook: `README.md` — commands, stack lifecycle and troubleshooting.

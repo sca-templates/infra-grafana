@@ -1,16 +1,16 @@
 # grafana — Central visualization and alerting
 
-Central Grafana for the local `aws/` monorepo — dashboards, alert rules and data sources provisioned from versioned files, backed by the central Prometheus TSDB (`prometheus/`). UI and API on `http://127.0.0.1:3000` (**loopback only**).
+Central Grafana — dashboards, alert rules and data sources provisioned from versioned files, backed by the central Prometheus TSDB (`prometheus/`). UI and API on `http://127.0.0.1:3000` (**loopback only**).
 
-| Container | Image | Host port |
-|---|---|---|
-| grafana | `grafana/grafana:11.1.0` | `127.0.0.1:3000` |
+| Container | Image | Local (development) | Production |
+|---|---|---|---|
+| grafana | `grafana/grafana:11.1.0` | `127.0.0.1:3000` | Same image; provisioned via config management |
 
 Integrates with the sibling projects:
 
-- **Prometheus** (`../prometheus`) — single datasource at `127.0.0.1:9090` (`uid: prometheus`).
-- **Vault** (`../vault`) — source of the admin password (`secret/grafana/dev`, `GF_SECURITY_ADMIN_PASSWORD`).
-- **Consul** (`../consul`) — registers `grafana:3000` with a TCP check on `127.0.0.1:3000`.
+- **Prometheus** ([prometheus](https://github.com/sca-templates/prometheus)) — single datasource at `127.0.0.1:9090` (`uid: prometheus`).
+- **Vault** ([vault](https://github.com/sca-templates/vault)) — source of the admin password (`secret/grafana/dev`, `GF_SECURITY_ADMIN_PASSWORD`).
+- **Consul** ([consul](https://github.com/sca-templates/consul)) — registers `grafana:3000` with a TCP check on `127.0.0.1:3000`.
 
 Conceptual documentation (how Grafana works, concepts, provisioning, alerting, dashboards) lives in [docs/](docs/INDEX.md).
 
@@ -18,11 +18,11 @@ Conceptual documentation (how Grafana works, concepts, provisioning, alerting, d
 
 ```bash
 # 1. Vault + Prometheus running (once)
-cd ../vault && make dev
-cd ../prometheus && make up
+cd vault && make dev
+cd prometheus && make up
 
 # 2. All-in-one: Vault secrets + .env + up
-cd ../grafana && make all
+cd grafana && make all
 
 # 3. Verify
 make validate
@@ -69,7 +69,7 @@ The full notification pipeline is documented in [docs/alerting.md](docs/alerting
 2. `scripts/gen-env.sh` (`make env`) reads the secret and generates `.env` (gitignored, `chmod 600`).
 3. `compose.yml` interpolates `.env` values (`GF_SECURITY_ADMIN_USER`, `GF_SECURITY_ADMIN_PASSWORD`, `GRAFANA_PORT`).
 
-After a Vault re-init (`make clean` in `../vault`) the secret survives (KV engine), but re-run `make env` to refresh `.env`.
+After a Vault re-init (`make clean` in `vault/`) the secret survives (KV engine), but re-run `make env` to refresh `.env`.
 
 ## Networking
 
@@ -79,15 +79,17 @@ The datasource URL is therefore `http://127.0.0.1:9090` — never a `kafka-netwo
 
 ## Troubleshooting
 
+> All addresses below are `127.0.0.1` (loopback) because services bind to loopback in development. In production, use the service's internal DNS name.
+
 | Symptom | Probable cause | Fix |
 |---|---|---|
-| `make up` times out | Prometheus not running/unhealthy | `cd ../prometheus && make up` first |
+| `make up` times out | Prometheus not running/unhealthy | `cd prometheus && make up` first |
 | `/api/health` not `database: ok` | Grafana still starting / DB locked | Wait for healthcheck; `make logs` for detail |
 | Datasource missing | Provisioning failed at start | Check `make logs`; provisioning is read-only — `make up` to apply |
 | Dashboards not listed | Invalid JSON / provider not loaded | `python3 -m json.tool dashboards/*.json`; reload within 30s |
-| Infra panels empty (`vault_*`, `pg_*`) | Scrape job down on Prometheus | `cd ../prometheus && make validate` |
+| Infra panels empty (`vault_*`, `pg_*`) | Scrape job down on Prometheus | `cd prometheus && make validate` |
 | Microservice dashboards empty | Services don't exist yet | Expected; populated-empty by design |
-| `make env` can't find the secret | Vault is not running/unsealed | `cd ../vault && make dev` |
+| `make env` can't find the secret | Vault is not running/unsealed | `cd vault && make dev` |
 
 ## Structure
 
@@ -104,4 +106,4 @@ The datasource URL is therefore `http://127.0.0.1:9090` — never a `kafka-netwo
 
 ## Production reference
 
-Same provisioning concepts (datasource, dashboards, alerting) apply to `../ansible/roles/observability/` in the production stack.
+Same provisioning concepts (datasource, dashboards, alerting) apply to the production stack.

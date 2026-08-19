@@ -27,7 +27,7 @@ Infra dashboards use **live, verified** Prometheus series from the running stack
 ## Known gaps (informative, not panel errors)
 
 - **Consul** does not export telemetry (the consul agent runs without `telemetry{}`), so `consul_raft_*` / `consul_catalog_*` panels are absent from the infra dashboard — only `up` is used.
-- **Kafka Connect** does not expose a JMX port (`JMXPORT=8778` missing on `kafka-connect`), so `debezium_*` panels are absent too. Both gaps are documented in the root `aws/README.md`.
+- **Kafka Connect** does not expose a JMX port (`JMXPORT=8778` missing on `kafka-connect`), so `debezium_*` panels are absent too. Both gaps are documented in the component README.
 - Microservice jobs (`127.0.0.1:9101`–`9104`) stay commented in `prometheus/prometheus.yml`; their dashboards render "No data" without errors until `make targets` enables them.
 
 ## Pointers

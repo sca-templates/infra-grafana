@@ -4,7 +4,7 @@
 
 ## What Grafana is
 
-Grafana is the central visualization and alerting service of the local `aws/` stack: it reads every metric from the single Prometheus datasource (`uid: prometheus`, `http://127.0.0.1:9090`) and turns it into dashboards and alert rules. The mission, topology and data flow are described in [architecture.md](architecture.md); this note only defines the terms as they are used here.
+Grafana is the central visualization and alerting service of the self-hosted stack: it reads every metric from the single Prometheus datasource (`uid: prometheus`, `http://127.0.0.1:9090`) and turns it into dashboards and alert rules. The mission, topology and data flow are described in [architecture.md](architecture.md); this note only defines the terms as they are used here.
 
 ## Terms
 
