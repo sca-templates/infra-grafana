@@ -5,7 +5,7 @@ description: Enforce sca-docs conventions when writing or updating documentation
 
 # sca-docs conventions
 
-> Reference: https://github.com/sca-templates/sca-docs
+> Reference: <https://github.com/sca-templates/sca-docs>
 
 ## Rules (strict)
 
