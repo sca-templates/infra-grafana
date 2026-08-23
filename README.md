@@ -8,9 +8,9 @@ Central Grafana — dashboards, alert rules and data sources provisioned from ve
 
 Integrates with the sibling projects:
 
-- **Prometheus** ([prometheus](https://github.com/sca-templates/prometheus)) — single datasource at `127.0.0.1:9090` (`uid: prometheus`).
-- **Vault** ([vault](https://github.com/sca-templates/vault)) — source of the admin password (`secret/grafana/dev`, `GF_SECURITY_ADMIN_PASSWORD`).
-- **Consul** ([consul](https://github.com/sca-templates/consul)) — registers `grafana:3000` with a TCP check on `127.0.0.1:3000`.
+- **Prometheus** ([prometheus](https://github.com/sca-templates/infra-prometheus)) — single datasource at `127.0.0.1:9090` (`uid: prometheus`).
+- **Vault** ([vault](https://github.com/sca-templates/infra-vault)) — source of the admin password (`secret/grafana/dev`, `GF_SECURITY_ADMIN_PASSWORD`).
+- **Consul** ([consul](https://github.com/sca-templates/infra-consul)) — registers `grafana:3000` with a TCP check on `127.0.0.1:3000`.
 
 Conceptual documentation (how Grafana works, concepts, provisioning, alerting, dashboards) lives in [docs/](docs/INDEX.md).
 
